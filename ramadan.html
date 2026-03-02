@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ramadan Mubarak 1447 | Ramadan Dashboard</title>
+<style>
+
+/* ✨ Base Styles */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: "Segoe UI", sans-serif;
+    background: linear-gradient(135deg,#1e3a8a,#0f172a);
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+/* 📦 Layout */
+.wrapper {
+    width: 95%;
+    max-width: 900px;
+    padding: 20px;
+    text-align: center;
+}
+
+h1 {
+    font-size: 2.8rem;
+    margin-bottom: 10px;
+}
+
+.card {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(10px);
+    border-radius: 15px;
+    padding: 20px;
+    margin: 15px 0;
+    box-shadow: 0px 4px 15px rgba(0,0,0,0.3);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0px 8px 25px rgba(0,0,0,0.5);
+}
+
+.timer {
+    font-size: 2rem;
+    font-weight: bold;
+}
+
+.info {
+    font-size: 1.1rem;
+    margin-top: 8px;
+}
+
+footer {
+    margin-top: 20px;
+    opacity: 0.7;
+    font-size: 0.9rem;
+}
+
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+
+    <h1>🌙 Ramadan 1447 / 2026</h1>
+
+    <!-- Sehr / Iftar Timer -->
+    <div class="card" id="fastCard">
+        <div class="title">⏳ Time to Iftar</div>
+        <div id="countdown" class="timer">Loading...</div>
+        <div class="info">Your local fasting times</div>
+    </div>
+
+    <!-- Hijri Date -->
+    <div class="card">
+        <div class="title">📆 Today (Hijri / Gregorian)</div>
+        <div id="hijriDate" class="info"></div>
+        <div id="gregDate" class="info"></div>
+    </div>
+
+    <!-- Daily Dua -->
+    <div class="card">
+        <div class="title">📿 Dua of the Day</div>
+        <div id="dailyDua" class="info">Loading...</div>
+    </div>
+
+    <!-- Useful Links -->
+    <div class="card">
+        <div class="title">🔗 Tools & Resources</div>
+        <a href="#calendar" class="info" style="color:#A5B4FC;">Ramadan Calendar</a><br>
+        <a href="#recipes" class="info" style="color:#A5B4FC;">Ramadan Recipes</a><br>
+        <a href="#quiz" class="info" style="color:#A5B4FC;">Ramadan Quiz</a>
+    </div>
+
+    <footer>Have a Blessed Ramadan 🌙✨</footer>
+
+</div>
+
+<script>
+const duaList = [
+    "اللَّهُمَّ إِنِّي لَكَ صُمْتُ وَبِكَ آمَنْتُ", 
+    "رَّبَّنَا تَقَبَّلْ مِنَّا إِنَّكَ أَنْتَ السَّمِيعُ الْعَلِيمُ",
+    "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَآلِ مُحَمَّدٍ"
+];
+
+// Hijri & Gregorian Dates
+function updateDates() {
+    const now = new Date();
+    document.getElementById("gregDate").innerHTML = now.toDateString();
+
+    const hijri = new Intl.DateTimeFormat('en-TN-u-ca-islamic', {
+        day:'numeric', month:'long', year:'numeric'
+    }).format(now);
+
+    document.getElementById("hijriDate").innerHTML = hijri;
+}
+
+// Countdown to Iftar (example: 18:30)
+function updateCountdown() {
+    const now = new Date();
+    const iftar = new Date();
+    iftar.setHours(18, 30, 0, 0);
+
+    const diff = iftar - now;
+    if (diff < 0) return document.getElementById("countdown").innerText = "Iftar Done";
+
+    const hrs = Math.floor(diff / (1000 * 60 * 60));
+    const min = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const sec = Math.floor((diff % (1000 * 60)) / 1000);
+
+    document.getElementById("countdown").innerText
+        = hrs + "h " + min + "m " + sec + "s";
+}
+
+// Random Dua
+function setDua() {
+    const dua = duaList[Math.floor(Math.random() * duaList.length)];
+    document.getElementById("dailyDua").innerText = dua;
+}
+
+updateDates();
+updateCountdown();
+setDua();
+
+setInterval(updateCountdown, 1000);
+</script>
+
+</body>
+</html>
